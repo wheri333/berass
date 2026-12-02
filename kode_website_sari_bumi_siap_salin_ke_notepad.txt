@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sari Bumi - Beras Premium Pilihan Nusantara</title>
+    
+    <!-- Google Fonts: Playfair Display (Elegan) & Plus Jakarta Sans (Modern & Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tema Warna & Font Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#1B4332',      // Hijau Tua Organik
+                            greenLight: '#2D6A4F', // Hijau Sedang
+                            gold: '#D4A373',       // Emas Hangat
+                            goldDark: '#B5835A',   // Emas Tua
+                            cream: '#FAF7F2',      // Krem Hangat (Latar Utama)
+                            creamDark: '#F0EAE1',  // Krem Gelap (Aksen Kartu)
+                            dark: '#1F2421'        // Teks Gelap
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B4332;
+        }
+
+        /* Pola Latar Belakang Halus */
+        .bg-rice-pattern {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(#D4A373 0.75px, transparent 0.75px), radial-gradient(#1B4332 0.5px, #FAF7F2 0.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. NAVBAR / HEADER                         -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-brand-gold/20 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center text-brand-gold shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="wheat" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-brand-green tracking-tight block leading-none">Sari Bumi</span>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-goldDark font-semibold">Beras Premium</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-dark/80">
+                    <a href="#beranda" class="hover:text-brand-green transition-colors">Beranda</a>
+                    <a href="#katalog" class="hover:text-brand-green transition-colors">Katalog Beras</a>
+                    <a href="#keunggulan" class="hover:text-brand-green transition-colors">Keunggulan Kami</a>
+                    <a href="#kontak" class="hover:text-brand-green transition-colors">Kontak & Lokasi</a>
+                </nav>
+
+                <!-- Tombol Aksi Header (WA Cepat & Keranjang) -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Sari%20Bumi,%20saya%20ingin%20bertanya%20tentang%20produk%20beras%20premium." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden sm:flex items-center gap-2 text-xs font-semibold text-brand-green bg-brand-green/10 hover:bg-brand-green hover:text-white px-3.5 py-2.5 rounded-xl transition-all">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>0812-3456-7890</span>
+                    </a>
+
+                    <!-- Tombol Keranjang Belanja -->
+                    <button onclick="toggleCart(true)" 
+                            aria-label="Buka Keranjang Belanja"
+                            class="relative flex items-center gap-2 bg-brand-green hover:bg-brand-greenLight text-white px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-gold"></i>
+                        <span class="text-sm font-semibold hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-brand-gold text-brand-green text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO SECTION                            -->
+    <!-- ========================================== -->
+    <section id="beranda" class="relative overflow-hidden bg-brand-green text-white">
+        <!-- Dekorasi Gradien & Cahaya -->
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-gold via-transparent to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-gold/30 text-brand-gold text-xs sm:text-sm font-medium">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>100% Panen Segar Petani Lokal & Organik</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-brand-cream">
+                        Kelezatan Pulen & Sehat di Setiap <span class="text-brand-gold italic">Suapan Keluarga</span>
+                    </h1>
+                    
+                    <p class="text-brand-cream/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Hadirkan kualitas beras terbaik Nusantara langsung ke meja makan Anda. Diproses secara higienis tanpa pemutih, tanpa pengawet, dan tanpa pewangi buatan.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldDark text-brand-green font-bold px-8 py-4 rounded-2xl shadow-lg shadow-black/20 transition-all transform hover:-translate-y-0.5">
+                            <span>Pilih Beras Sekarang</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://wa.me/6281234567890?text=Halo%20Sari%20Bumi,%20saya%20mau%20konsultasi%20jenis%20beras%20yang%20cocok." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-4 rounded-2xl transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-brand-gold"></i>
+                            <span>Chat Admin WA</span>
+                        </a>
+                    </div>
+
+                    <!-- Statistik Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold">5</p>
+                            <p class="text-xs text-brand-cream/70">Varian Unggulan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold">100%</p>
+                            <p class="text-xs text-brand-cream/70">Alami Tanpa Kimia</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold">Same Day</p>
+                            <p class="text-xs text-brand-cream/70">Pengiriman Cepat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Hero -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-gold/30 aspect-[4/3] lg:aspect-square bg-brand-greenLight">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80" 
+                             alt="Beras Premium Berkualitas Tinggi" 
+                             onerror="this.src='https://placehold.co/800x800/2D6A4F/FAF7F2?text=Beras+Premium+Nusantara'"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-green/90 via-transparent to-transparent"></div>
+                        
+                        <!-- Kartu Mengambang Testimoni/Badge -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-brand-cream/95 backdrop-blur-md text-brand-dark p-4 rounded-2xl shadow-lg flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center text-brand-green shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Jaminan Mutu</p>
+                                <p class="text-sm font-semibold text-brand-green">Garansi Tukar Baru Jika Beras Apek / Berkutu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. KEUNGGULAN LAYANAN                      -->
+    <!-- ========================================== -->
+    <section id="keunggulan" class="py-12 bg-brand-creamDark/60 border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Keunggulan 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand-gold/15 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-green text-lg">100% Asli Tanpa Pemutih</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">Diproses alami dari gabah pilihan tanpa bahan kimia pemutih, pengawet, maupun pewangi sintetis.</p>
+                    </div>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand-gold/15 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-green text-lg">Pengiriman Cepat & Aman</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">Kemasan vakum & karung tebal anti bocor. Pesanan dikirim di hari yang sama langsung ke depan pintu rumah.</p>
+                    </div>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand-gold/15 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-green text-lg">Kualitas Terjamin Fresh</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">Selalu stok gilingan baru (fresh milled), bulir utuh minim patahan (menir), sehingga nasi lebih pulen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. KATALOG 5 JENIS BERAS PREMIUM           -->
+    <!-- ========================================== -->
+    <section id="katalog" class="py-16 sm:py-24 bg-rice-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Judul Section -->
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-goldDark bg-brand-gold/15 px-3.5 py-1.5 rounded-full">
+                    Koleksi Terbaik Kami
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-green">
+                    5 Jenis Beras Premium Pilihan
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Pilih varian beras favorit keluarga dan tentukan ukuran kemasan sesuai kebutuhan. Harga otomatis menyesuaikan ukuran yang dipilih.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Produk (Diisi via JavaScript agar dinamis & interaktif) -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kartu produk akan dirender di sini -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. BANNER PEMESANAN GROSIR / PARTAI BESAR  -->
+    <!-- ========================================== -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-brand-green rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="space-y-3 max-w-2xl text-center lg:text-left relative z-10">
+                <span class="text-brand-gold font-semibold text-sm uppercase tracking-wider">Kebutuhan Restoran, Katering & Hajatan</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold">Butuh Pasokan Beras Rutin atau Partai Besar?</h3>
+                <p class="text-brand-cream/80 text-sm sm:text-base">
+                    Dapatkan harga khusus mitra untuk pembelian di atas 100 kg. Konsultasikan kebutuhan Anda langsung bersama tim admin kami.
+                </p>
+            </div>
+            <div class="relative z-10 shrink-0 w-full sm:w-auto">
+                <a href="https://wa.me/6281234567890?text=Halo%20Sari%20Bumi,%20saya%20tertarik%20dengan%20harga%20grosir%20beras%20premium." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-brand-gold hover:bg-brand-goldDark text-brand-green font-bold px-7 py-4 rounded-2xl shadow-lg transition-all">
+                    <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                    <span>Tanya Harga Grosir via WA</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. FOOTER & KONTAK WHATSAPP                -->
+    <!-- ========================================== -->
+    <footer id="kontak" class="bg-brand-dark text-brand-cream pt-16 pb-10 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Kolom 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center text-brand-gold">
+                            <i data-lucide="wheat" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Sari Bumi</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Penyedia beras premium pilihan dari lumbung padi terbaik Indonesia. Sehat, higienis, dan pulen alami untuk kebahagiaan keluarga Anda.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Varian Produk -->
+                <div>
+                    <h4 class="font-bold text-brand-gold mb-4 uppercase text-xs tracking-wider">Varian Unggulan</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Beras Pandan Wangi Super</a></li>
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Beras Rojolele Delanggu</a></li>
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Beras Mentik Wangi Susu</a></li>
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Beras Merah Organik Premium</a></li>
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Beras Hitam Organik Premium</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Jam Operasional -->
+                <div>
+                    <h4 class="font-bold text-brand-gold mb-4 uppercase text-xs tracking-wider">Jam Operasional</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i>
+                            <span>Senin - Sabtu: 08.00 - 20.00 WIB</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i>
+                            <span>Minggu & Libur: 09.00 - 17.00 WIB</span>
+                        </li>
+                        <li class="text-xs text-gray-400 pt-1">
+                            *Pemesanan via WhatsApp dilayani 24 jam, pengiriman diproses pada jam operasional.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak WhatsApp Admin -->
+                <div>
+                    <h4 class="font-bold text-brand-gold mb-4 uppercase text-xs tracking-wider">Pemesanan & Layanan Pelanggan</h4>
+                    <p class="text-sm text-gray-300 mb-4">Klik tombol di bawah untuk terhubung langsung dengan Admin WhatsApp kami:</p>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Sari%20Bumi,%20saya%20ingin%20memesan%20beras%20premium." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-5 py-3.5 rounded-2xl shadow-lg transition-all w-full justify-center">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        <span>+62 812-3456-7890</span>
+                    </a>
+                    <p class="text-xs text-gray-400 mt-3 flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+                        <span>Gudang Utama: Jl. Raya Lumbung Padi No. 88, Jawa Barat, Indonesia</span>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Sari Bumi Beras Premium. Hak Cipta Dilindungi.</p>
+                <p>Pemesanan Mudah & Aman Langsung via WhatsApp</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 7. DRAWER / MODAL KERANJANG BELANJA        -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-brand-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Drawer -->
+        <div class="p-5 bg-brand-green text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-gold"></i>
+                <h3 class="font-serif text-xl font-bold">Keranjang Belanja</h3>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Tutup Keranjang" class="p-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Item keranjang dirender via JS -->
+        </div>
+
+        <!-- Form Data Pembeli & Checkout WA -->
+        <div id="cart-footer" class="p-5 bg-white border-t border-brand-gold/20 space-y-4 hidden">
+            <!-- Total Harga -->
+            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                <span class="text-sm font-medium text-gray-600">Total Estimasi Belanja</span>
+                <span id="cart-total-price" class="font-serif text-2xl font-bold text-brand-green">Rp 0</span>
+            </div>
+
+            <!-- Form Singkat Pengiriman -->
+            <div class="space-y-3">
+                <div>
+                    <label for="buyer-name" class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap Pembeli *</label>
+                    <input type="text" id="buyer-name" placeholder="Contoh: Ibu Siti Aminah" 
+                           class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+                </div>
+                <div>
+                    <label for="buyer-address" class="block text-xs font-semibold text-gray-700 mb-1">Alamat Pengiriman Lengkap *</label>
+                    <textarea id="buyer-address" rows="2" placeholder="Contoh: Jl. Melati No. 12, RT 02/05, Kel. Sukamaju..." 
+                              class="w-full px-3.5 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green"></textarea>
+                </div>
+                <p id="form-error" class="text-xs text-red-600 font-medium hidden">Mohon lengkapi Nama dan Alamat pengiriman terlebih dahulu.</p>
+            </div>
+
+            <!-- Tombol Checkout WA -->
+            <button onclick="checkoutWhatsApp()" 
+                    class="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition-all cursor-pointer">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <span>Checkout via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 8. NOTIFIKASI TOAST (PENGGANTI ALERT)      -->
+    <!-- ========================================== -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-green text-white px-5 py-3 rounded-2xl shadow-xl border border-brand-gold/40 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold shrink-0"></i>
+        <span id="toast-message" class="text-sm font-medium">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 9. LOGIKA JAVASCRIPT INTERAKTIF            -->
+    <!-- ========================================== -->
+    <script>
+        // Nomor WhatsApp Toko (Format Internasional tanpa tanda +)
+        const STORE_WA_NUMBER = "6281234567890";
+
+        // Data 5 Jenis Beras Premium
+        const riceProducts = [
+            {
+                id: "pandan-wangi",
+                name: "Beras Pandan Wangi Super",
+                badge: "Terlaris",
+                badgeColor: "bg-brand-gold text-brand-green",
+                tagline: "Aroma Pandan Alami & Pulen Istimewa",
+                description: "Dipanen langsung dari sentra padi Cianjur. Memiliki aroma daun pandan alami yang harum saat dimasak dengan tekstur nasi yang pulen, lembut, dan tidak cepat basi.",
+                image: "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=700&q=80",
+                fallbackSvg: "https://placehold.co/600x450/1B4332/FAF7F2?text=Beras+Pandan+Wangi",
+                weights: [
+                    { label: "5 kg", price: 85000 },
+                    { label: "10 kg", price: 165000 },
+                    { label: "25 kg", price: 400000 }
+                ]
+            },
+            {
+                id: "rojolele-delanggu",
+                name: "Beras Rojolele Delanggu",
+                badge: "Legenda Kuliner",
+                badgeColor: "bg-brand-green text-white",
+                tagline: "Putih Bersih, Lembut & Gurih",
+                description: "Varietas unggulan khas Delanggu Klaten. Bulir beras cenderung bulat dengan warna putih bersih alami. Menghasilkan nasi yang empuk dan gurih untuk hidangan sehari-hari.",
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80",
+                fallbackSvg: "https://placehold.co/600x450/2D6A4F/FAF7F2?text=Beras+Rojolele+Delanggu",
+                weights: [
+                    { label: "5 kg", price: 80000 },
+                    { label: "10 kg", price: 155000 },
+                    { label: "25 kg", price: 375000 }
+                ]
+            },
+            {
+                id: "mentik-wangi",
+                name: "Beras Mentik Wangi Susu",
+                badge: "Super Pulen",
+                badgeColor: "bg-amber-100 text-amber-900",
+                tagline: "Warna Putih Susu & Sangat Pulen",
+                description: "Dikenal karena warna bulirnya yang putih menyerupai susu dan tingkat kepulenan tinggi mendekati ketan. Sangat disukai anak-anak dan cocok untuk bento maupun nasi kepal.",
+                image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=700&q=80",
+                fallbackSvg: "https://placehold.co/600x450/D4A373/1B4332?text=Beras+Mentik+Wangi+Susu",
+                weights: [
+                    { label: "5 kg", price: 88000 },
+                    { label: "10 kg", price: 170000 },
+                    { label: "25 kg", price: 415000 }
+                ]
+            },
+            {
+                id: "beras-merah",
+                name: "Beras Merah Organik Premium",
+                badge: "Pilihan Sehat",
+                badgeColor: "bg-rose-800 text-white",
+                tagline: "Tinggi Serat, Baik untuk Diet & Diabetes",
+                description: "Ditanam 100% secara organik tanpa pestisida kimia. Kaya akan serat pangan, vitamin B, dan indeks glikemik rendah sehingga membantu menjaga gula darah dan kenyang lebih lama.",
+                image: "https://images.unsplash.com/photo-1613728913341-8f29b02b8253?auto=format&fit=crop&w=700&q=80",
+                fallbackSvg: "https://placehold.co/600x450/881337/FAF7F2?text=Beras+Merah+Organik",
+                weights: [
+                    { label: "5 kg", price: 95000 },
+                    { label: "10 kg", price: 185000 },
+                    { label: "25 kg", price: 450000 }
+                ]
+            },
+            {
+                id: "beras-hitam",
+                name: "Beras Hitam Organik (Superfood)",
+                badge: "Kaya Antioksidan",
+                badgeColor: "bg-zinc-900 text-brand-gold",
+                tagline: "Kaya Antosianin & Nutrisi Tinggi",
+                description: "Beras langka bernutrisi tinggi dengan kandungan antosianin (antioksidan) alami yang melimpah. Aroma khas yang nikmat dan tekstur legit saat dimasak.",
+                image: "https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=700&q=80",
+                fallbackSvg: "https://placehold.co/600x450/18181B/D4A373?text=Beras+Hitam+Organik",
+                weights: [
+                    { label: "5 kg", price: 110000 },
+                    { label: "10 kg", price: 215000 },
+                    { label: "25 kg", price: 525000 }
+                ]
+            }
+        ];
+
+        // State pilihan berat per produk (default index 0 -> 5 kg)
+        const selectedWeightIndex = {};
+        riceProducts.forEach(p => selectedWeightIndex[p.id] = 0);
+
+        // State Keranjang Belanja
+        let cart = [];
+
+        // Helper Format Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Render Katalog Produk
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            riceProducts.forEach(product => {
+                const activeIdx = selectedWeightIndex[product.id];
+                const currentOption = product.weights[activeIdx];
+
+                // Membuat tombol pilihan berat kemasan
+                const weightButtonsHtml = product.weights.map((w, idx) => {
+                    const isSelected = idx === activeIdx;
+                    return `
+                        <button type="button"
+                                onclick="selectWeight('${product.id}', ${idx})"
+                                class="flex-1 py-2 px-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
+                                    isSelected 
+                                    ? 'bg-brand-green text-white border-brand-green shadow-sm' 
+                                    : 'bg-brand-cream text-brand-dark border-brand-gold/30 hover:border-brand-green'
+                                }">
+                            ${w.label}
+                        </button>
+                    `;
+                }).join('');
+
+                // Link Pesan Langsung via WhatsApp untuk produk ini
+                const directWaText = encodeURIComponent(
+                    `Halo Admin Sari Bumi, saya ingin memesan langsung:\n\n` +
+                    `• Produk: *${product.name}*\n` +
+                    `• Kemasan: *${currentOption.label}*\n` +
+                    `• Harga: *${formatRupiah(currentOption.price)}*\n\n` +
+                    `Mohon info ketersediaan stok dan ongkos kirimnya. Terima kasih!`
+                );
+                const directWaUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${directWaText}`;
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-brand-gold/20 transition-all duration-300 flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Gambar Produk -->
+                        <div class="relative h-56 overflow-hidden bg-brand-creamDark">
+                            <img src="${product.image}" 
+                                 alt="${product.name}" 
+                                 onerror="this.src='${product.fallbackSvg}'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 ${product.badgeColor} text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                                ${product.badge}
+                            </span>
+                        </div>
+
+                        <!-- Konten Deskripsi -->
+                        <div class="p-6 pb-4">
+                            <p class="text-xs font-semibold text-brand-goldDark uppercase tracking-wider mb-1">${product.tagline}</p>
+                            <h3 class="font-serif text-xl font-bold text-brand-green mb-2">${product.name}</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Area Pilihan Berat, Harga & Tombol Aksi -->
+                    <div class="p-6 pt-2 space-y-4">
+                        <!-- Pilihan Berat -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-2">Pilih Ukuran Kemasan:</label>
+                            <div class="flex gap-2">
+                                ${weightButtonsHtml}
+                            </div>
+                        </div>
+
+                        <!-- Harga Dinamis -->
+                        <div class="flex items-baseline justify-between pt-2 border-t border-gray-100">
+                            <span class="text-xs text-gray-500">Harga Kemasan ${currentOption.label}</span>
+                            <span class="font-serif text-2xl font-bold text-brand-green">${formatRupiah(currentOption.price)}</span>
+                        </div>
+
+                        <!-- Dua Tombol Aksi: Pesan Langsung WA & + Keranjang -->
+                        <div class="grid grid-cols-12 gap-2.5 pt-1">
+                            <a href="${directWaUrl}" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="col-span-7 flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm transition-all">
+                                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                                <span>Pesan via WA</span>
+                            </a>
+                            <button type="button"
+                                    onclick="addToCart('${product.id}')"
+                                    class="col-span-5 flex items-center justify-center gap-1.5 bg-brand-green hover:bg-brand-greenLight text-white font-semibold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm transition-all cursor-pointer">
+                                <i data-lucide="plus" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                                <span>Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            // Render ulang ikon Lucide pada elemen baru
+            lucide.createIcons();
+        }
+
+        // Fungsi Mengubah Berat Kemasan pada Kartu
+        function selectWeight(productId, weightIdx) {
+            selectedWeightIndex[productId] = weightIdx;
+            renderProducts();
+        }
+
+        // Fungsi Tambah ke Keranjang
+        function addToCart(productId) {
+            const product = riceProducts.find(p => p.id === productId);
+            const weightIdx = selectedWeightIndex[productId];
+            const selectedWeight = product.weights[weightIdx];
+
+            const cartItemId = `${product.id}-${selectedWeight.label}`;
+            const existingItem = cart.find(item => item.cartItemId === cartItemId);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    cartItemId: cartItemId,
+                    productId: product.id,
+                    name: product.name,
+                    weightLabel: selectedWeight.label,
+                    price: selectedWeight.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${selectedWeight.label}) masuk keranjang!`);
+        }
+
+        // Fungsi Ubah Kuantitas Item di Keranjang
+        function updateItemQty(cartItemId, delta) {
+            const itemIndex = cart.findIndex(i => i.cartItemId === cartItemId);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += delta;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        // Update Tampilan Badge & Isi Drawer Keranjang
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            // Hitung total item
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-brand-gold/15 text-brand-goldDark flex items-center justify-center">
+                            <i data-lucide="shopping-basket" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-brand-green">Keranjang Masih Kosong</h4>
+                        <p class="text-xs text-gray-500 max-w-xs">Silakan pilih beras premium favorit Anda dari katalog untuk mulai berbelanja.</p>
+                        <button onclick="toggleCart(false)" class="mt-2 text-xs font-bold text-brand-green underline cursor-pointer">
+                            Lihat Katalog Beras
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                let totalAmount = 0;
+                container.innerHTML = cart.map(item => {
+                    const subtotal = item.price * item.qty;
+                    totalAmount += subtotal;
+                    return `
+                        <div class="bg-white p-3.5 rounded-2xl border border-brand-gold/20 shadow-sm flex items-center justify-between gap-3">
+                            <div class="flex-1 min-w-0">
+                                <h5 class="font-bold text-sm text-brand-green truncate">${item.name}</h5>
+                                <p class="text-xs text-gray-500">Kemasan: <span class="font-semibold text-brand-dark">${item.weightLabel}</span> • ${formatRupiah(item.price)}</p>
+                                <p class="text-xs font-bold text-brand-goldDark mt-1">Subtotal: ${formatRupiah(subtotal)}</p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-brand-cream px-2 py-1 rounded-xl border border-brand-gold/20">
+                                <button onclick="updateItemQty('${item.cartItemId}', -1)" class="w-6 h-6 flex items-center justify-center text-brand-green font-bold hover:bg-brand-gold/20 rounded-lg cursor-pointer">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateItemQty('${item.cartItemId}', 1)" class="w-6 h-6 flex items-center justify-center text-brand-green font-bold hover:bg-brand-gold/20 rounded-lg cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                totalPriceEl.textContent = formatRupiah(totalAmount);
+                footer.classList.remove('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Buka / Tutup Drawer Keranjang
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Proses Checkout via WhatsApp
+        function checkoutWhatsApp() {
+            const nameInput = document.getElementById('buyer-name');
+            const addressInput = document.getElementById('buyer-address');
+            const errorMsg = document.getElementById('form-error');
+
+            const buyerName = nameInput.value.trim();
+            const buyerAddress = addressInput.value.trim();
+
+            if (!buyerName || !buyerAddress) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+            errorMsg.classList.add('hidden');
+
+            let totalAmount = 0;
+            const itemsListText = cart.map((item, index) => {
+                const subtotal = item.price * item.qty;
+                totalAmount += subtotal;
+                return `${index + 1}. *${item.name}* (${item.weightLabel}) x ${item.qty} = ${formatRupiah(subtotal)}`;
+            }).join('\n');
+
+            const waMessage = 
+                `Halo Admin *Sari Bumi Beras Premium*, saya ingin memesan:\n\n` +
+                `*DAFTAR PESANAN:*\n` +
+                `${itemsListText}\n\n` +
+                `*Total Estimasi:* ${formatRupiah(totalAmount)}\n\n` +
+                `*DATA PENGIRIMAN:*\n` +
+                `• Nama: ${buyerName}\n` +
+                `• Alamat: ${buyerAddress}\n\n` +
+                `Mohon konfirmasi ketersediaan & total beserta ongkos kirimnya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Tampilkan Notifikasi Toast Halus
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // Inisialisasi Halaman
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
